@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Panel administratora — Kolejka</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="site-root">
+  <main class="container" style="padding:28px 0;">
+    <div class="panel admin-panel" style="max-width:1100px; margin:0 auto;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px">
+        <div>
+          <h2 style="margin:0">Panel administratora</h2>
+          <div class="muted" style="font-size:0.9rem">Dodawaj, edytuj i wywołuj numery</div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button id="clear-all" class="btn" style="background:#ff6b6b;color:#021426;border:none;padding:8px 12px;border-radius:8px;font-weight:700">Wyczyść kolejkę</button>
+          <a href="index.html" class="btn-add" style="padding:8px 12px;">Powrót</a>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr; gap:18px; align-items:start">
+        <section aria-labelledby="form-title">
+          <h3 id="form-title">Dodaj / szybkie dodanie</h3>
+          <form id="add-form" class="admin-form" style="margin-top:8px">
+            <label id="tier-label" for="tier-trigger">Wybierz tier</label>
+            <div class="custom-select" data-value="tier1" aria-labelledby="tier-label">
+              <button type="button" class="custom-select__trigger" id="tier-trigger" aria-haspopup="listbox" aria-expanded="false">Tier I (wysoki)</button>
+              <ul class="custom-select__options" role="listbox" aria-hidden="true">
+                <li class="custom-select__option" data-value="tier1" role="option">Tier I (wysoki)</li>
+                <li class="custom-select__option" data-value="tier2" role="option">Tier II (średni)</li>
+                <li class="custom-select__option" data-value="tier3" role="option">Tier III (niski)</li>
+              </ul>
+            </div>
+            <input type="hidden" id="tier" name="tier" value="tier1" />
+
+            <label for="grade">Numer w kolejce</label>
+            <input id="grade" name="grade" inputmode="numeric" placeholder="np. 12" />
+
+            <label for="eta">Oczekiwany czas (opcjonalnie)</label>
+            <input id="eta" name="eta" placeholder="np. ~1 godz., ~2 godz., ~3 dni" />
+
+            <div class="note">Jeśli nie wpiszesz czasu, zostanie użyty domyślny dla wybranego tieru.</div>
+            <div style="display:flex;gap:8px;margin-top:12px">
+              <button type="submit" class="btn btn-primary" style="background:var(--accent);color:#021426;padding:10px 12px;border-radius:8px;border:none;font-weight:800">Dodaj</button>
+              <button type="button" id="quick-next" class="btn" style="padding:10px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.04)">Weź następny numer</button>
+            </div>
+          </form>
+          <div style="margin-top:14px" class="muted">Możesz edytować, usuwać lub zawołać wpisy po prawej stronie.</div>
+        </section>
+
+        <section id="existing-entries">
+          <h3>Obecne wpisy</h3>
+          <div class="existing-wrap" style="margin-top:8px">
+            <div class="existing-tier" data-tier="tier1">
+              <h4>Tier I</h4>
+              <ul class="existing-list tier1-list"></ul>
+            </div>
+            <div class="existing-tier" data-tier="tier2">
+              <h4>Tier II</h4>
+              <ul class="existing-list tier2-list"></ul>
+            </div>
+            <div class="existing-tier" data-tier="tier3">
+              <h4>Tier III</h4>
+              <ul class="existing-list tier3-list"></ul>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <script src="assets/js/add.js"></script>
+</body>
+</html>

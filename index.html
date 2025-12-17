@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kolejka - Podstawy Programowania</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="site-root">
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="logo">
+                <a href="index.html">Kolejka<span class="logo-dot">.</span></a>
+            </div>
+            <nav class="site-nav" aria-label="Główna nawigacja">
+                <ul class="nav-list">
+                    <li><a href="#">Strona główna</a></li>
+                    <li><a href="#">O projekcie</a></li>
+                    <li><a href="#">Kontakt</a></li>
+                    <li><a href="add.html" target="_blank">Panel admina</a></li>
+                </ul>
+            </nav>
+            <div class="nav-actions">
+                <button class="btn-get-number" id="get-number">Weź numer</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="site-main">
+        <div class="container">
+            <div class="welcome-message">
+                <h1>Witaj w projekcie Kolejka!</h1>
+                <p>Projekt powstaje z myśłą o przyśpieszeniu kolejek do poprawy połrocza/roku u pana Piotra K.</p>
+                <button class="close-button">Zamknij</button>
+            </div>
+            <div class="kolejka-container">
+                <div class="kolejka-header">
+                    <h2>Kolejka</h2>
+                </div>
+                <hr>
+
+                <div class="tier-table">
+                    <div class="tier tier-1">
+                            <div class="tier-head">
+                                <span class="tier-badge">Tier I</span>
+                                <h3>Priorytet wysoki <span class="tier-eta muted">~1 godz.</span></h3>
+                            </div>
+                        <ul class="tier-list">
+                            <li><span class="grade">5</span><span class="eta">~1 godz.</span></li>
+                            <li><span class="grade">4</span><span class="eta">~1 godz.</span></li>
+                            <li><span class="grade">4</span><span class="eta">~1 godz.</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="tier tier-2">
+                        <div class="tier-head">
+                            <span class="tier-badge">Tier II</span>
+                            <h3>Średni priorytet <span class="tier-eta muted">~2 godz.</span></h3>
+                        </div>
+                        <ul class="tier-list">
+                            <li><span class="grade">3</span><span class="eta">~2 godz.</span></li>
+                            <li><span class="grade">3</span><span class="eta">~2 godz.</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="tier tier-3">
+                        <div class="tier-head">
+                            <span class="tier-badge">Tier III</span>
+                            <h3>Niski priorytet <span class="tier-eta muted">~3 dni</span></h3>
+                        </div>
+                        <ul class="tier-list">
+                            <li><span class="grade">2</span><span class="eta">~3 dni</span></li>
+                            <li><span class="grade">1</span><span class="eta">~3 dni</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>&copy; 2025 Kolejka - Podstawy Programowania</p>
+            <nav class="footer-nav" aria-label="Stopka">
+                <ul>
+                    <li><a href="#">Polityka prywatności</a></li>
+                    <li><a href="#">Regulamin</a></li>
+                </ul>
+            </nav>
+        </div>
+    </footer>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
